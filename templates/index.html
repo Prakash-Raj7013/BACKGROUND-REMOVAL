@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Background Remover</title>
+
+    <!-- Connect CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>AI Background Remover</h1>
+    <p>Upload an image and let AI remove the background.</p>
+
+    <!-- Upload Form -->
+    <form action="/remove"
+          method="POST"
+          enctype="multipart/form-data"
+          id="uploadForm">
+
+        <input
+            type="file"
+            id="imageInput"
+            name="image"
+            accept="image/*"
+            required>
+
+        <br><br>
+
+        <!-- Preview Image -->
+        <img id="previewImage"
+             src=""
+             alt="Image Preview"
+             style="display:none; max-width:300px; border-radius:10px;">
+
+        <br><br>
+
+        <button type="submit">
+            Remove Background
+        </button>
+
+    </form>
+
+    <br>
+
+    <!-- Loading Message -->
+    <div id="loading" style="display:none;">
+        <h3>AI is processing your image...</h3>
+    </div>
+
+    <!-- Output -->
+    {% if output %}
+
+    <hr>
+
+    <h2>Background Removed</h2>
+
+    <img src="{{ output }}"
+         alt="Output Image"
+         class="output-image">
+
+    <br><br>
+
+    <a href="{{ output }}" download>
+        <button>
+            Download PNG
+        </button>
+    </a>
+
+    {% endif %}
+
+</div>
+
+<!-- Connect JavaScript -->
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
